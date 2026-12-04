@@ -129,8 +129,8 @@ public:
         desc.width = size;
         desc.height = 1;
         desc.pixel_format = SG_PIXELFORMAT_RGBA32F;
-        desc.data.mip_levels[0].ptr = data;
-        desc.data.mip_levels[0].size = size * 4 * sizeof(float);
+        desc.data.ptr = data;
+        desc.data.size = size * 4 * sizeof(float);
         desc.label = "lens_lut_img";
         lensLutImg_ = sg_make_image(&desc);
 
@@ -152,8 +152,8 @@ public:
         desc.width = cols;
         desc.height = rows;
         desc.pixel_format = SG_PIXELFORMAT_R32F;
-        desc.data.mip_levels[0].ptr = data;
-        desc.data.mip_levels[0].size = rows * cols * sizeof(float);
+        desc.data.ptr = data;
+        desc.data.size = rows * cols * sizeof(float);
         desc.label = "vig_map_img";
         vigImg_ = sg_make_image(&desc);
 
@@ -236,9 +236,9 @@ public:
 
         ensureFbo(outW, outH);
 
-        // Suspend swapchain pass (flushes sgl, ends current pass)
-        bool wasInSwapchain = isInSwapchainPass();
-        if (wasInSwapchain) suspendSwapchainPass();
+        // End the current pass and consume pending drawing before the raw pass;
+        // the next draw reopens it.
+        internal::suspendForImageUpload();
 
         // Begin offscreen pass to RGB10A2 FBO
         sg_pass pass = {};
@@ -316,8 +316,6 @@ public:
         sg_draw(0, 6, 1);
         sg_end_pass();
 
-        // Resume swapchain pass
-        if (wasInSwapchain) resumeSwapchainPass();
 
         fboReady_ = true;
     }
@@ -435,8 +433,8 @@ private:
         desc2d.width = 1;
         desc2d.height = 1;
         desc2d.pixel_format = SG_PIXELFORMAT_RGBA32F;
-        desc2d.data.mip_levels[0].ptr = white;
-        desc2d.data.mip_levels[0].size = sizeof(white);
+        desc2d.data.ptr = white;
+        desc2d.data.size = sizeof(white);
         desc2d.label = "develop_dummy_2d";
         dummyImg_ = sg_make_image(&desc2d);
 
@@ -452,8 +450,8 @@ private:
         desc3d.height = 1;
         desc3d.num_slices = 1;
         desc3d.pixel_format = SG_PIXELFORMAT_RGBA8;
-        desc3d.data.mip_levels[0].ptr = lut3d;
-        desc3d.data.mip_levels[0].size = sizeof(lut3d);
+        desc3d.data.ptr = lut3d;
+        desc3d.data.size = sizeof(lut3d);
         desc3d.label = "develop_dummy_lut3d";
         dummyLut3DImg_ = sg_make_image(&desc3d);
 

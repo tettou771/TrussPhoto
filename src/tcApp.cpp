@@ -1797,8 +1797,10 @@ void tcApp::windowResized(int width, int height) {
     redraw();
 }
 
-void tcApp::filesDropped(const vector<string>& files) {
-    if (files.empty()) return;
+void tcApp::filesDropped(const vector<fs::path>& paths) {
+    if (paths.empty()) return;
+    vector<string> files;
+    for (const auto& p : paths) files.push_back(p.string());
 
     bool added = false;
     vector<string> filesToImport;

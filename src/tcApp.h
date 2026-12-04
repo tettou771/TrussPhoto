@@ -46,7 +46,7 @@ public:
     void mouseScrolled(Vec2 delta) override;
 
     void windowResized(int width, int height) override;
-    void filesDropped(const vector<string>& files) override;
+    void filesDropped(const vector<fs::path>& paths) override;
     void exit() override;
 
 private:

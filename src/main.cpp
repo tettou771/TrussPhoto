@@ -15,8 +15,8 @@ int main(int argc, char* argv[]) {
         return tc::runHeadlessApp<tcApp>(hs);
     } else {
         // GUI mode — large screens (5K+) can exceed default 64k vertices
-        tc::internal::sglMaxVertices = 262144;  // 256k
-        tc::internal::sglMaxCommands = 65536;   // 64k
+        tc::internal::sglBudget().maxVertices = 262144;  // 256k
+        tc::internal::sglBudget().maxCommands = 65536;   // 64k
 
         tc::WindowSettings settings;
         settings.setHighDpi(true);

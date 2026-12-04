@@ -1,6 +1,6 @@
 # TrussC addons - one addon per line
-tcxCrow
+tettou771/tcxCrow
 tcxCurl
-tcxIME
-tcxLibRaw
+tettou771/tcxIME
+tettou771/tcxLibRaw
 tcxLut
